@@ -723,8 +723,9 @@ func (g *GameBoard) ErrorIfIllegalPlay(row, col int, vertical bool,
 	if !placedATile {
 		return errors.New("your play must place a new tile")
 	}
-	if len(word) < 2 {
-		return errors.New("your play must include at least two letters")
+	// Allow single-letter plays (they can form valid cross-words)
+	if len(word) < 1 {
+		return errors.New("your play must include at least one letter")
 	}
 	{
 		checkrow, checkcol := row-ri, col-ci
