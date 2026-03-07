@@ -70,9 +70,11 @@ type EventInfo struct {
 	Cumulative  int    `json:"cumulative"`
 	Rack        string `json:"rack,omitempty"`
 	Exchanged   string `json:"exchanged,omitempty"`
-	IsBingo     bool   `json:"isBingo,omitempty"`
-	Note         string   `json:"note,omitempty"`
-	WordsFormed  []string `json:"wordsFormed,omitempty"`
+	IsBingo        bool     `json:"isBingo,omitempty"`
+	Note           string   `json:"note,omitempty"`
+	WordsFormed    []string `json:"wordsFormed,omitempty"`
+	EndRackPoints  int      `json:"endRackPoints,omitempty"`
+	LostScore      int      `json:"lostScore,omitempty"`
 }
 
 // Request types
@@ -176,18 +178,20 @@ func eventsToInfo(events []*pb.GameEvent) []EventInfo {
 	infos := make([]EventInfo, len(events))
 	for i, evt := range events {
 		infos[i] = EventInfo{
-			Turn:        i,
-			PlayerIndex: int(evt.PlayerIndex),
-			Type:        evt.Type.String(),
-			Position:    evt.Position,
-			PlayedTiles: evt.PlayedTiles,
-			Score:       int(evt.Score),
-			Cumulative:  int(evt.Cumulative),
-			Rack:        evt.Rack,
-			Exchanged:   evt.Exchanged,
-			IsBingo:     evt.IsBingo,
-			Note:        evt.Note,
-			WordsFormed: evt.WordsFormed,
+			Turn:          i,
+			PlayerIndex:   int(evt.PlayerIndex),
+			Type:          evt.Type.String(),
+			Position:      evt.Position,
+			PlayedTiles:   evt.PlayedTiles,
+			Score:         int(evt.Score),
+			Cumulative:    int(evt.Cumulative),
+			Rack:          evt.Rack,
+			Exchanged:     evt.Exchanged,
+			IsBingo:       evt.IsBingo,
+			Note:          evt.Note,
+			WordsFormed:   evt.WordsFormed,
+			EndRackPoints: int(evt.EndRackPoints),
+			LostScore:     int(evt.LostScore),
 		}
 	}
 	return infos

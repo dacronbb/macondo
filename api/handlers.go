@@ -109,6 +109,23 @@ func (h *Handlers) HandlePlayMove(w http.ResponseWriter, r *http.Request) {
 	writeOK(w, state)
 }
 
+// HandleScoreMove returns the score of a placement move without playing it.
+// POST /api/game/score
+func (h *Handlers) HandleScoreMove(w http.ResponseWriter, r *http.Request) {
+	var req MoveRequest
+	if err := decodeJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid request body: "+err.Error())
+		return
+	}
+
+	score, err := h.session.ScoreMove(req.Coords, req.Tiles)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeOK(w, map[string]int{"score": score})
+}
+
 // HandleGenerate generates moves for the current position.
 // POST /api/game/generate
 func (h *Handlers) HandleGenerate(w http.ResponseWriter, r *http.Request) {

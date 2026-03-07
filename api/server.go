@@ -27,6 +27,7 @@ func NewServer(cfg *config.Config, port int) *Server {
 	mux.HandleFunc("POST /api/game/load", h.HandleLoadGame)
 	mux.HandleFunc("GET /api/game/state", h.HandleGetState)
 	mux.HandleFunc("POST /api/game/move", h.HandlePlayMove)
+	mux.HandleFunc("POST /api/game/score", h.HandleScoreMove)
 	mux.HandleFunc("POST /api/game/generate", h.HandleGenerate)
 	mux.HandleFunc("POST /api/game/navigate", h.HandleNavigate)
 	mux.HandleFunc("POST /api/game/rack", h.HandleSetRack)

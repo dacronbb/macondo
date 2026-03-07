@@ -441,6 +441,24 @@ func (s *GameSession) autoChallenge() (bool, *GameState, error) {
 	return true, state, nil
 }
 
+// ScoreMove returns the score of a placement move without playing it.
+func (s *GameSession) ScoreMove(coords, tiles string) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	if s.game == nil {
+		return 0, errors.New("no game loaded")
+	}
+
+	playerID := s.game.PlayerOnTurn()
+	rack := s.game.RackLettersFor(playerID)
+	m, err := s.game.CreateAndScorePlacementMove(coords, tiles, rack, false)
+	if err != nil {
+		return 0, err
+	}
+	return m.Score(), nil
+}
+
 // PlayMove plays a move: either a placement (coords+tiles), exchange, or pass.
 func (s *GameSession) PlayMove(coords, tiles string, isPass, isExchange bool) (*GameState, error) {
 	s.mu.Lock()
